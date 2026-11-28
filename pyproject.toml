@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "microduck-tune"
+version = "0.1.0"
+description = "Standalone, zero-exploration hardware tuning, spline-horn trim, IMU bias separation, and servo health diagnostics for any Microduck robot (robotd API v68)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = ["microduck", "robotics", "biped", "calibration", "trim", "dynamixel", "xl330", "onnx", "robotd"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Scientific/Engineering :: Robotics",
+]
+dependencies = [
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.8"]
+
+[project.scripts]
+microduck-tune = "microduck_tune.cli:main"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 140
+
+[tool.ruff.lint]
+select = ["F", "W", "B", "ARG", "PIE", "SIM", "RET", "RUF100", "E711", "E712", "E731"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
